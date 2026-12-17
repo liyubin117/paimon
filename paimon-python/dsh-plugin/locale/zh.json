@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paimon 数据湖",
+    "description": "通过 pypaimon 读写与治理 Apache Paimon 表，安装并切换 pypaimon 版本，并在侧边栏实时查阅 paimon.apache.org 的完整 Apache Paimon 官方文档。"
+  }
+}

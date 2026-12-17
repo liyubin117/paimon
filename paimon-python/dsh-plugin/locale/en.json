@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paimon Lake",
+    "description": "Read, write, and manage Apache Paimon tables through pypaimon, install and switch pypaimon versions, and read the whole Apache Paimon documentation live from paimon.apache.org in the sidebar."
+  }
+}
