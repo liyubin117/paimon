@@ -1,0 +1,48 @@
+################################################################################
+#  Licensed to the Apache Software Foundation (ASF) under one
+#  or more contributor license agreements.  See the NOTICE file
+#  distributed with this work for additional information
+#  regarding copyright ownership.  The ASF licenses this file
+#  to you under the Apache License, Version 2.0 (the
+#  "License"); you may not use this file except in compliance
+#  with the License.  You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+################################################################################
+
+name: SHM Diagnostic
+
+on:
+  push:
+    branches: [ci-shm-diagnostic]
+  workflow_dispatch:
+
+jobs:
+  shm:
+    name: Container shared memory
+    runs-on: ubuntu-latest
+    container: "python:3.11-slim"
+    steps:
+      - name: Inspect shared memory and memory limits
+        run: |
+          echo "== /dev/shm =="
+          df -h /dev/shm
+          grep ' /dev/shm ' /proc/mounts || true
+          echo "== memory =="
+          free -m || true
+          if [ -f /sys/fs/cgroup/memory.max ]; then
+            echo -n "cgroup memory.max: "
+            cat /sys/fs/cgroup/memory.max
+          fi
+          if [ -f /sys/fs/cgroup/memory/memory.limit_in_bytes ]; then
+            echo -n "cgroup memory.limit_in_bytes: "
+            cat /sys/fs/cgroup/memory/memory.limit_in_bytes
+          fi
+          echo "== cpus =="
+          nproc
